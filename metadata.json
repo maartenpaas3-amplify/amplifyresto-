@@ -1,0 +1,6 @@
+{
+  "name": "Amplify Growth Studio - Restaurant WhatsApp Ordering",
+  "description": "High-converting landing and order page template for Amplify Growth Studio restaurant ordering systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

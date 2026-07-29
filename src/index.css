@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-navy: #082545;
+    --color-green: #00A859;
+    --color-light-green: #E6F7EF;
+    --color-white: #FFFFFF;
+    --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  html, body {
+    font-family: var(--font-stack);
+    color: var(--color-navy);
+    background-color: #FAFAFA;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+}
+
+.bg-hero-gradient {
+  background: linear-gradient(180deg, #FAFAFA 0%, #F2FBF7 50%, #FAFAFA 100%);
+}
+
+.text-navy {
+  color: #082545;
+}
+
+.bg-navy {
+  background-color: #082545;
+}
+
+.border-navy {
+  border-color: #082545;
+}
+
+.text-amplify-green {
+  color: #00A859;
+}
+
+.bg-amplify-green {
+  background-color: #00A859;
+}
+
+.bg-amplify-light-green {
+  background-color: #E6F7EF;
+}
+
+/* Custom Scrollbar for demo simulator */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #00A859;
+  border-radius: 4px;
+}
+
