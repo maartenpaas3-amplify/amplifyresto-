@@ -27,23 +27,25 @@ export const Hero: React.FC<HeroProps> = ({
       className="relative pt-10 sm:pt-16 md:pt-24 pb-10 sm:pb-16 md:pb-24 overflow-hidden bg-[#082545] border-b border-slate-800 w-full max-w-full min-h-[580px] flex flex-col justify-center"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
-      {/* 1. Atmospheric Edge-to-Edge Photo Background with Mobile Focal Alignment (hand + phone screen) */}
-      <img 
-        src={heroBgImage} 
-        alt="Restaurant Ordering System" 
-        className="absolute inset-0 w-full h-full object-cover object-[80%_70%] sm:object-center pointer-events-none"
-      />
+      {/* 1. Atmospheric Edge-to-Edge Photo Background Container with explicit z-index layer */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <img 
+          src={heroBgImage} 
+          alt="Restaurant Ordering System" 
+          className="w-full h-full object-cover object-[80%_70%] sm:object-center"
+        />
+      </div>
 
       {/* 2. Dark Navy Overlay Gradient (rgba(8, 37, 69, 0.55) top to rgba(8, 37, 69, 0.30) bottom) */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#082545]/55 via-[#082545]/35 to-[#082545]/30 pointer-events-none" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#082545]/55 via-[#082545]/35 to-[#082545]/30 pointer-events-none" />
 
       {/* Background Subtle Accent Glow */}
       <div 
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[320px] sm:w-[600px] h-[350px] opacity-25 blur-[120px] rounded-full pointer-events-none"
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[320px] sm:w-[600px] h-[350px] opacity-25 blur-[120px] rounded-full pointer-events-none z-10"
         style={{ backgroundColor: accentColor }}
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 w-full">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-20 w-full">
         
         {/* 4. Eyebrow Badge (Light Green Pill) */}
         <div className="flex items-center justify-center mb-6 sm:mb-8 w-full max-w-full">
