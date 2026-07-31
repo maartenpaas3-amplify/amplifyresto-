@@ -1,7 +1,8 @@
 import React from 'react';
-import { Sparkles, ArrowRight, CheckCircle2, ShieldCheck, Zap, Coins } from 'lucide-react';
+import { Sparkles, ArrowRight, ShoppingBag, Zap, ShieldCheck } from 'lucide-react';
 import { Language, RestaurantConfig } from '../types';
 import { TRANSLATIONS } from '../data/presetData';
+import heroBgImage from '../assets/amplifyrestohero.webp';
 
 interface HeroProps {
   currentLang: Language;
@@ -13,6 +14,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({
   currentLang,
+  restaurant,
   onOpenDemo,
   onScrollToPricing,
   accentColor = '#00A859'
@@ -22,50 +24,54 @@ export const Hero: React.FC<HeroProps> = ({
 
   return (
     <section 
-      className="relative pt-8 sm:pt-12 md:pt-20 pb-6 sm:pb-16 md:pb-28 overflow-hidden bg-hero-gradient border-b border-slate-100 w-full max-w-full"
+      className="relative pt-10 sm:pt-16 md:pt-24 pb-10 sm:pb-16 md:pb-24 overflow-hidden bg-[#082545] border-b border-slate-800 w-full max-w-full min-h-[580px] flex flex-col justify-center"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
+      {/* 1. Atmospheric Edge-to-Edge Photo Background with Mobile Focal Alignment */}
+      <img 
+        src={heroBgImage} 
+        alt="Restaurant Ordering System" 
+        className="absolute inset-0 w-full h-full object-cover object-[80%_75%] sm:object-center pointer-events-none"
+      />
+
+      {/* 2. Dark Navy Overlay Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#082545]/85 via-[#082545]/75 to-[#082545]/95 pointer-events-none" />
+
       {/* Background Subtle Accent Glow */}
       <div 
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[320px] sm:w-[600px] h-[350px] opacity-20 blur-[120px] rounded-full pointer-events-none"
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[320px] sm:w-[600px] h-[350px] opacity-25 blur-[120px] rounded-full pointer-events-none"
         style={{ backgroundColor: accentColor }}
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 w-full">
         
-        {/* Generic Pitch Badge */}
-        <div className="flex items-center justify-center mb-8 w-full max-w-full">
-          <div 
-            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold shadow-xs transition-transform hover:scale-[1.02] max-w-full"
-            style={{ 
-              backgroundColor: '#E6F7EF', 
-              color: accentColor 
-            }}
-          >
-            <Sparkles size={15} className="animate-spin-slow shrink-0" style={{ color: accentColor }} />
+        {/* 4. Eyebrow Badge (Light Green Pill) */}
+        <div className="flex items-center justify-center mb-6 sm:mb-8 w-full max-w-full">
+          <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold bg-[#00A859]/20 text-[#00E676] border border-[#00A859]/40 backdrop-blur-md shadow-xs transition-transform hover:scale-[1.02] max-w-full">
+            <Sparkles size={15} className="animate-spin-slow shrink-0 text-[#00E676]" />
             <span className="text-center">{t.heroBadge}</span>
           </div>
         </div>
 
-        {/* H1 Headline */}
-        <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-[800] text-[#082545] tracking-tight leading-[1.12] max-w-4xl mx-auto mb-6">
+        {/* 3. H1 Headline (White Title + Vibrant Accent) */}
+        <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-[800] text-white tracking-tight leading-[1.12] max-w-4xl mx-auto mb-5 sm:mb-6">
           {t.heroTitlePrefix}
-          <span className="relative inline-block px-1" style={{ color: accentColor }}>
+          <span className="relative inline-block px-1 text-[#00E676]">
             {t.heroTitleAccent}
           </span>
         </h1>
 
-        {/* Subtitle */}
-        <div className="max-w-[700px] mx-auto mb-8 sm:mb-10 px-2">
-          <p className="text-base sm:text-xl text-[#082545]/80 font-normal leading-relaxed">
+        {/* Subtitle (White / Slate-200) */}
+        <div className="max-w-[720px] mx-auto mb-8 sm:mb-10 px-2">
+          <p className="text-base sm:text-xl text-slate-200 font-normal leading-relaxed">
             {t.heroSubtitle}
           </p>
         </div>
 
-        {/* Two CTAs Side-by-side */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-14">
+        {/* 5. Two CTAs Side-by-side */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-10 sm:mb-14">
           
-          {/* Primary Button: groene achtergrond, witte tekst, border-radius 16px, padding 16px 32px, font-weight 700, pijl-icoon rechts */}
+          {/* Primary Button: Green, White text */}
           <button
             onClick={onOpenDemo}
             className="w-full sm:w-auto text-white font-[700] text-base sm:text-lg px-8 py-4 rounded-[16px] shadow-lg flex items-center justify-center gap-3 transition-all hover:opacity-95 hover:shadow-xl active:scale-[0.98] cursor-pointer group"
@@ -75,38 +81,51 @@ export const Hero: React.FC<HeroProps> = ({
             <ArrowRight size={20} className={`transition-transform group-hover:translate-x-1 ${isRtl ? 'rotate-180 group-hover:-translate-x-1' : ''}`} />
           </button>
 
-          {/* Secondary Button: witte achtergrond, navy tekst en rand (1.6px), border-radius 16px, font-weight 700 */}
+          {/* Secondary Button: Ghost button with white border against dark background */}
           <button
             onClick={onScrollToPricing}
-            className="w-full sm:w-auto bg-white text-[#082545] font-[700] text-base sm:text-lg px-8 py-4 rounded-[16px] border-[1.6px] border-[#082545] shadow-xs hover:bg-slate-50 transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+            className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-[700] text-base sm:text-lg px-8 py-4 rounded-[16px] border-2 border-white/80 hover:border-white shadow-xs backdrop-blur-md transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
           >
             <span>{t.secondaryCta}</span>
           </button>
 
         </div>
 
-        {/* 4 Social Proof Claims Underneath */}
-        <div className="pt-4 sm:pt-6 border-t border-slate-200/60 max-w-5xl mx-auto">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 text-center">
+        {/* 6. Live Order Notification Cards Row (Horizontal Grid of 3) */}
+        <div className="pt-6 border-t border-white/15 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 text-start">
             
-            <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 p-2 sm:p-3 rounded-xl bg-white/80 sm:bg-white/70 backdrop-blur-xs border border-slate-100 shadow-2xs">
-              <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" style={{ color: accentColor }} />
-              <span className="text-xs sm:text-sm font-bold text-[#082545]">{t.claim1}</span>
+            {/* Card 1 */}
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-white shadow-xl border border-slate-100 text-start hover:shadow-2xl transition-all flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#00A859]/12 text-[#00A859] flex items-center justify-center shrink-0 border border-[#00A859]/25 mt-0.5">
+                <ShoppingBag size={18} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h4 className="font-bold text-xs sm:text-sm text-[#082545] truncate">{t.heroNotif1Title}</h4>
+                <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5 font-medium leading-snug">{t.heroNotif1Desc}</p>
+              </div>
             </div>
 
-            <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 p-2 sm:p-3 rounded-xl bg-white/80 sm:bg-white/70 backdrop-blur-xs border border-slate-100 shadow-2xs">
-              <Zap className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" style={{ color: accentColor }} />
-              <span className="text-xs sm:text-sm font-bold text-[#082545]">{t.claim2}</span>
+            {/* Card 2 */}
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-white shadow-xl border border-slate-100 text-start hover:shadow-2xl transition-all flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#00A859]/12 text-[#00A859] flex items-center justify-center shrink-0 border border-[#00A859]/25 mt-0.5">
+                <Zap size={18} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h4 className="font-bold text-xs sm:text-sm text-[#082545] truncate">{t.heroNotif2Title}</h4>
+                <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5 font-medium leading-snug">{t.heroNotif2Desc}</p>
+              </div>
             </div>
 
-            <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 p-2 sm:p-3 rounded-xl bg-white/80 sm:bg-white/70 backdrop-blur-xs border border-slate-100 shadow-2xs">
-              <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" style={{ color: accentColor }} />
-              <span className="text-xs sm:text-sm font-bold text-[#082545]">{t.claim3}</span>
-            </div>
-
-            <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 p-2 sm:p-3 rounded-xl bg-white/80 sm:bg-white/70 backdrop-blur-xs border border-slate-100 shadow-2xs">
-              <Coins className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" style={{ color: accentColor }} />
-              <span className="text-xs sm:text-sm font-bold text-[#082545]">{t.claim4}</span>
+            {/* Card 3 */}
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-white shadow-xl border border-slate-100 text-start hover:shadow-2xl transition-all flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#00A859]/12 text-[#00A859] flex items-center justify-center shrink-0 border border-[#00A859]/25 mt-0.5">
+                <ShieldCheck size={18} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h4 className="font-bold text-xs sm:text-sm text-[#082545] truncate">{t.heroNotif3Title}</h4>
+                <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5 font-medium leading-snug">{t.heroNotif3Desc}</p>
+              </div>
             </div>
 
           </div>
