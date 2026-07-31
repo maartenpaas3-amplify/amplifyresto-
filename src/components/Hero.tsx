@@ -2,7 +2,7 @@ import React from 'react';
 import { Sparkles, ArrowRight, ShoppingBag, Zap, ShieldCheck } from 'lucide-react';
 import { Language, RestaurantConfig } from '../types';
 import { TRANSLATIONS } from '../data/presetData';
-import heroBgImage from '../assets/amplifyrestohero.webp';
+import heroBgImage from '../assets/amplifyrestohero2.webp';
 
 interface HeroProps {
   currentLang: Language;
@@ -27,15 +27,15 @@ export const Hero: React.FC<HeroProps> = ({
       className="relative pt-10 sm:pt-16 md:pt-24 pb-10 sm:pb-16 md:pb-24 overflow-hidden bg-[#082545] border-b border-slate-800 w-full max-w-full min-h-[580px] flex flex-col justify-center"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
-      {/* 1. Atmospheric Edge-to-Edge Photo Background with Mobile Focal Alignment */}
+      {/* 1. Atmospheric Edge-to-Edge Photo Background with Mobile Focal Alignment (hand + phone screen) */}
       <img 
         src={heroBgImage} 
         alt="Restaurant Ordering System" 
-        className="absolute inset-0 w-full h-full object-cover object-[80%_75%] sm:object-center pointer-events-none"
+        className="absolute inset-0 w-full h-full object-cover object-[80%_70%] sm:object-center pointer-events-none"
       />
 
-      {/* 2. Dark Navy Overlay Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#082545]/85 via-[#082545]/75 to-[#082545]/95 pointer-events-none" />
+      {/* 2. Dark Navy Overlay Gradient (rgba(8, 37, 69, 0.55) top to rgba(8, 37, 69, 0.30) bottom) */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#082545]/55 via-[#082545]/35 to-[#082545]/30 pointer-events-none" />
 
       {/* Background Subtle Accent Glow */}
       <div 
